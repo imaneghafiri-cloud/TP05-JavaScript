@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exercice Javascript</title>
+    </head>
+    <body>
+        <script langage="Javascript">
+        let num1=prompt("donner le premier nombre :");
+        let num2=prompt("donner le deuxièmme nombre :");
+        let n1=parseFloat(num1);
+        let n2=parseFloat(num2);
+        if (!isNaN(n1) && !isNaN(n2)) {
+                console.log("Somme:",n1+n2);
+                console.log("Différence:",n1-n2);
+                console.log("Produit:",n1*n2);
+             if (n2!==0){
+                let quotient=n1/n2;
+                console.log()
+             console.log("quotient:","impossible par zéro")
+        } else {
+            console.log("veuillez enter les deux nombres valides");
+        }
+    }
+    </script>
+    <script langage="Javascript">
+let bouton = document.getElementById("monBouton");
+bouton.addEventListener("click", function() {
+    const nombreADeviner = Math.floor(Math.random() * 10) + 1;
+    let tentative = 0;
+    let devine = false;
+    while (!devine) {
+        let saisie = prompt("Devinez le nombre entre 1 et 10 :");
+        
+        if (saisie === null) {
+            alert("Jeu annulé.");
+            break; 
+        }
+
+        let proposition = parseInt(saisie);
+        tentative++;
+
+        if (isNaN(proposition)) {
+            alert("Veuillez entrer un nombre valide.");
+            tentative--;
+        } else if (proposition === nombreADeviner) {
+            alert("Félicitations ! Vous avez trouvé en " + tentative + " tentatives.");
+            devine = true;
+        } else if (proposition < nombreADeviner) {
+            alert("C'est plus grand !");
+        } else {
+            alert("C'est plus petit !");
+        }
+    }
+});
+    </script>
+    <h1> quiz exercice3 </h1>
+    <button onclick="lancerQuiz()">Démarrer le Quiz</button>
+    <script langage="Javascript">
+         function lancerQuiz() {
+    let score = 0; 
+    for (let i = 0; i < questions.length; i++) {
+        let userAnswer = prompt(questions[i].question);
+        if (userAnswer.toLowerCase() === questions[i].reponse.toLowerCase()) {
+            alert(" Réponse juste ");
+            score++ ;
+        } else {
+            alert("Mauvaise réponse ");
+        }
+    }
+    alert("Vous avez répondu correctement à  " + score + " sur " + questions.length + " questions." );
+}
+    </script>
+    </body>
+</html>
